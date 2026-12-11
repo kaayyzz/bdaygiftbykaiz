@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="supported-color-schemes" content="light" />
+  <title>Hi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: 'Lexend', sans-serif;
+      overflow-x: hidden;
+      color-scheme: light only;
+      background-color: #162b4d;
+      color: #0b1930;
+      -webkit-text-fill-color: initial;
+    }
+
+    /* Fondos de las 4 pestañas (sin desenfoque general) */
+    .fondo-1 {
+      background-color: #162b4d;
+      background-image: url("background.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .fondo-2 {
+      background-color: #162b4d;
+      background-image: url("background.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .fondo-3 {
+      background-color: #162b4d;
+      background-image: url("background.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .fondo-4 {
+      background-color: #162b4d;
+      background-image: url("background.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Estilo de texto degradado azul marino oscuro y centrado */
+    .texto-negro-azul {
+      color: #0b1930;
+      background: linear-gradient(180deg, #060d1a 0%, #163463 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+    }
+
+    @supports not (-webkit-background-clip: text) {
+      .texto-negro-azul {
+        color: #0b1930;
+        background: none;
+      }
+    }
+
+    /* Pestañas */
+    .pestana {
+      display: none;
+      width: 100%;
+      min-height: 100vh;
+      padding: 24px 18px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .pestana.activa {
+      display: flex;
+    }
+
+    /* Botones con texto blanco */
+    .boton {
+      font-family: 'Lexend', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      min-width: 120px;
+      min-height: 44px;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      background: linear-gradient(180deg, #1b3c73 0%, #070f1e 100%);
+      background-color: #0e2244;
+      color: #ffffff;
+      -webkit-text-fill-color: #ffffff;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, filter 0.2s ease, opacity 0.35s ease;
+      position: relative;
+      z-index: 5;
+    }
+
+    .boton:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .boton:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .boton:disabled {
+      cursor: not-allowed;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    /* Pestaña 2: recuadro superior grande + recuadro blanco de carta */
+    .recuadro-titulo {
+      width: 100%;
+      max-width: 560px;
+      padding: 20px 24px;
+      border-radius: 22px;
+      background-color: #ffffff;
+      color: #0b1930;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .texto-titulo {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .recuadro-carta {
+      width: 100%;
+      max-width: 560px;
+      padding: 26px 24px;
+      border-radius: 24px;
+      background-color: #ffffff;
+      color: #0b1930;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      line-height: 1.7;
+      font-size: 1.05rem;
+      text-align: center;
+    }
+
+    .recuadro-carta p {
+      margin-bottom: 14px;
+    }
+
+    .recuadro-carta p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Recuadro final */
+    .recuadro-final {
+      width: 100%;
+      max-width: 560px;
+      padding: 26px 24px;
+      border-radius: 24px;
+      background-color: #ffffff;
+      color: #0b1930;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      line-height: 1.7;
+      font-size: 1.05rem;
+      text-align: center;
+    }
+
+    /* Pestaña 3: sin recuadro detrás y con imagen grande */
+    .recuadro-dibujo {
+      width: auto;
+      max-width: 92vw;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      background-image: none;
+      border: none;
+      box-shadow: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 5;
+    }
+
+    .imagen-dibujo {
+      display: block;
+      width: auto;
+      max-width: min(540px, 90vw);
+      max-height: 75vh;
+      height: auto;
+      object-fit: contain;
+      border-radius: 24px;
+      filter: blur(16px);
+      transform: scale(1.02);
+      transition: filter 0.55s ease, transform 0.55s ease;
+      cursor: pointer;
+      box-shadow: none;
+      position: relative;
+      z-index: 6;
+    }
+
+    .imagen-dibujo.enfocada {
+      filter: blur(0);
+      transform: scale(1);
+    }
+
+    /* Estrellitas amarillas y blancas al quitar el blur */
+    .capa-estrellas {
+      position: absolute;
+      inset: -18px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      z-index: 7;
+    }
+
+    .capa-estrellas.activas {
+      opacity: 1;
+    }
+
+    .estrella {
+      position: absolute;
+      border-radius: 50%;
+      animation: parpadearEstrella var(--duracion, 2s) ease-in-out infinite var(--retraso, 0s);
+    }
+
+    .estrella.amarilla {
+      background-color: #ffe866;
+      box-shadow: 0 0 8px rgba(255, 224, 71, 0.95), 0 0 14px rgba(255, 214, 10, 0.55);
+    }
+
+    .estrella.blanca {
+      background-color: #ffffff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.95), 0 0 14px rgba(255, 255, 255, 0.6);
+    }
+
+    @keyframes parpadearEstrella {
+      0%, 100% {
+        opacity: 0.15;
+        transform: scale(0.75);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.25);
+      }
+    }
+
+    /* Blur en el botón siguiente de la pestaña 3 hasta enfocar el dibujo */
+    #btn-siguiente-3 {
+      filter: blur(8px);
+      transition: transform 0.2s ease, filter 0.55s ease, opacity 0.35s ease;
+    }
+
+    #btn-siguiente-3.enfocado {
+      filter: blur(0);
+    }
+
+    #btn-siguiente-3.enfocado:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: blur(0) brightness(1.08);
+    }
+
+    /* Lienzo de confeti (nunca bloquea clics ni toques) */
+    #confeti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html, body {
+        color-scheme: light only;
+        background-color: #162b4d;
+        color: #0b1930;
+      }
+
+      .recuadro-titulo,
+      .recuadro-carta,
+      .recuadro-final {
+        background-color: #ffffff;
+        color: #0b1930;
+      }
+
+      .texto-negro-azul {
+        color: #0b1930;
+        background: linear-gradient(180deg, #060d1a 0%, #163463 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .boton {
+        background: linear-gradient(180deg, #1b3c73 0%, #070f1e 100%);
+        background-color: #0e2244;
+        color: #ffffff;
+        -webkit-text-fill-color: #ffffff;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .pestana {
+        padding: 20px 14px;
+      }
+
+      .recuadro-titulo,
+      .recuadro-carta,
+      .recuadro-final {
+        padding: 20px 18px;
+        border-radius: 20px;
+      }
+
+      .imagen-dibujo {
+        max-width: 92vw;
+        max-height: 68vh;
+        border-radius: 20px;
+      }
+    }
+  </style>
+</head>
+<body class="fondo-1">
+  <canvas id="confeti-canvas"></canvas>
+  <audio id="musica" src="music.mp3" loop preload="auto"></audio>
+
+  <!-- Pestaña 1: Entrada -->
+  <section id="pestana-1" class="pestana activa" aria-label="Entrada">
+    <button id="btn-entrar" class="boton" type="button">Enter!</button>
+  </section>
+
+  <!-- Pestaña 2: Recuadro superior + recuadro blanco con degradado -->
+  <section id="pestana-2" class="pestana" aria-label="Dedicatoria">
+    <div class="recuadro-titulo">
+      <div class="texto-negro-azul texto-titulo">HAPPY BIRTHDAY! ^^</div>
+    </div>
+    <div class="recuadro-carta">
+      <p class="texto-negro-azul">
+        I wanted to make something special for this occasion, though maybe I dreamed a little too big and it took me a lot of work. That doesn't mean it wasn't worth it (it totally was), so at least I hope you like it =). This is your first gift, something simple, I guess, a letter…
+      </p>
+      <p class="texto-negro-azul">
+        It might sound unbelievable, but you're one of my oldest friends. Even though we lost touch a while ago, I still kept you in mind. I don't know if you remember how we “met,” but I do, and it's one of my favorite memories. I'll always be glad I sent you that friend request back then and to you too for accepting it. I remember having really fun moments with you, even if it was through a screen, and you meant a lot to me, especially since that year, 2022, was my worst by far, yet getting to know you was the best thing that could've happened to me. I don't even really remember why we stopped talking, and I feel bad I didn't try to stop it… Anyway, let's leave that aside because, at the end of the day, if you're reading this it's because we've started talking again, which makes me really happy. What I'm getting at is that you're important to me and I want things to go great for you and for you to be happy, so that's why I made you this little thing. I seriously wish you the best and hope you have a really great day :).
+      </p>
+      <p class="texto-negro-azul">
+        Your next gift is on the next tab jeje. I seriously wanted to make you something cooler, which is why I asked what things you liked, but right when I started I realized that right now I don't know you that well (and I don't even know if I really knew you that well back then) and I preferred not to risk making something you wouldn't like. Even so, that's something that's motivated me: I want to get to know you better so next year, or whenever, I can keep making you drawings and, by then, of something you like. For that reason, I decided to redraw that awful drawing of Sandy I made you 2 years ago (sorry, I just still can't get over it, you deserved better). I hope you like it ^^
+      </p>
+    </div>
+    <button id="btn-siguiente-2" class="boton" type="button">></button>
+  </section>
+
+  <!-- Pestaña 3: Dibujo grande sin recuadro detrás y con bordes redondos -->
+  <section id="pestana-3" class="pestana" aria-label="Regalo">
+    <div class="recuadro-dibujo">
+      <img id="dibujo" class="imagen-dibujo" src="drawing.png" alt="Dibujo" />
+      <div id="capa-estrellas" class="capa-estrellas" aria-hidden="true"></div>
+    </div>
+    <button id="btn-siguiente-3" class="boton" type="button" disabled>></button>
+  </section>
+
+  <!-- Pestaña 4: Cierre -->
+  <section id="pestana-4" class="pestana" aria-label="Final">
+    <div class="recuadro-final">
+      <div class="texto-negro-azul">That’s not all, come to our dms <3</div>
+    </div>
+  </section>
+
+  <script>
+    const body = document.body;
+    const musica = document.getElementById("musica");
+    const dibujo = document.getElementById("dibujo");
+    const capaEstrellas = document.getElementById("capa-estrellas");
+    const btnSiguiente3 = document.getElementById("btn-siguiente-3");
+    const canvas = document.getElementById("confeti-canvas");
+    const ctx = canvas.getContext("2d");
+
+    const pestanas = {
+      1: document.getElementById("pestana-1"),
+      2: document.getElementById("pestana-2"),
+      3: document.getElementById("pestana-3"),
+      4: document.getElementById("pestana-4")
+    };
+
+    const fondos = {
+      1: "fondo-1",
+      2: "fondo-2",
+      3: "fondo-3",
+      4: "fondo-4"
+    };
+
+    function crearEstrellas() {
+      if (capaEstrellas.children.length > 0) return;
+
+      const posiciones = [
+        { top: "6%", left: "10%", size: 5, color: "amarilla", dur: "1.8s", delay: "0s" },
+        { top: "12%", left: "86%", size: 6, color: "blanca", dur: "2.3s", delay: "0.4s" },
+        { top: "22%", left: "4%", size: 4, color: "blanca", dur: "1.6s", delay: "0.8s" },
+        { top: "28%", left: "93%", size: 5, color: "amarilla", dur: "2.1s", delay: "0.2s" },
+        { top: "40%", left: "8%", size: 6, color: "amarilla", dur: "2.4s", delay: "1.1s" },
+        { top: "46%", left: "90%", size: 4, color: "blanca", dur: "1.7s", delay: "0.6s" },
+        { top: "58%", left: "5%", size: 5, color: "blanca", dur: "2.2s", delay: "0.9s" },
+        { top: "64%", left: "94%", size: 6, color: "amarilla", dur: "1.9s", delay: "0.3s" },
+        { top: "76%", left: "11%", size: 4, color: "amarilla", dur: "2.5s", delay: "1.3s" },
+        { top: "82%", left: "87%", size: 5, color: "blanca", dur: "1.8s", delay: "0.7s" },
+        { top: "90%", left: "22%", size: 4, color: "blanca", dur: "2.1s", delay: "1.0s" },
+        { top: "92%", left: "76%", size: 5, color: "amarilla", dur: "1.7s", delay: "0.5s" },
+        { top: "16%", left: "26%", size: 4, color: "amarilla", dur: "2.0s", delay: "1.2s" },
+        { top: "18%", left: "72%", size: 4, color: "blanca", dur: "2.4s", delay: "0.1s" },
+        { top: "70%", left: "20%", size: 4, color: "blanca", dur: "1.9s", delay: "1.4s" },
+        { top: "74%", left: "80%", size: 4, color: "amarilla", dur: "2.2s", delay: "0.6s" }
+      ];
+
+      posiciones.forEach((cfg) => {
+        const star = document.createElement("span");
+        star.className = `estrella ${cfg.color}`;
+        star.style.top = cfg.top;
+        star.style.left = cfg.left;
+        star.style.width = `${cfg.size}px`;
+        star.style.height = `${cfg.size}px`;
+        star.style.setProperty("--duracion", cfg.dur);
+        star.style.setProperty("--retraso", cfg.delay);
+        capaEstrellas.appendChild(star);
+      });
+    }
+
+    crearEstrellas();
+
+    function irAPestana(numero) {
+      Object.values(pestanas).forEach((seccion) => seccion.classList.remove("activa"));
+      pestanas[numero].classList.add("activa");
+
+      Object.values(fondos).forEach((claseFondo) => body.classList.remove(claseFondo));
+      body.classList.add(fondos[numero]);
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    let particulas = [];
+    let animacionConfeti = null;
+
+    function ajustarCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener("resize", ajustarCanvas);
+    ajustarCanvas();
+
+    function lanzarConfeti() {
+      ajustarCanvas();
+      const colores = ["#ff7eb6", "#7afcff", "#feff9c", "#ff65a3", "#b892ff", "#ffffff"];
+      particulas = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: 6 + Math.random() * 7,
+        h: 4 + Math.random() * 6,
+        color: colores[Math.floor(Math.random() * colores.length)],
+        vy: 2 + Math.random() * 3.5,
+        vx: -1.5 + Math.random() * 3,
+        rot: Math.random() * Math.PI * 2,
+        vRot: -0.08 + Math.random() * 0.16
+      }));
+
+      if (animacionConfeti) {
+        cancelAnimationFrame(animacionConfeti);
+      }
+
+      const inicio = performance.now();
+
+      function dibujar(ahora) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particulas.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        particulas = particulas.filter((p) => p.y < canvas.height + 20);
+
+        if (ahora - inicio < 4500 && particulas.length > 0) {
+          animacionConfeti = requestAnimationFrame(dibujar);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      animacionConfeti = requestAnimationFrame(dibujar);
+    }
+
+    document.getElementById("btn-entrar").addEventListener("click", (e) => {
+      e.stopPropagation();
+      musica.play().catch(() => {});
+      irAPestana(2);
+      lanzarConfeti();
+    });
+
+    document.getElementById("btn-siguiente-2").addEventListener("click", (e) => {
+      e.stopPropagation();
+      irAPestana(3);
+    });
+
+    dibujo.addEventListener("click", (e) => {
+      e.stopPropagation();
+      dibujo.classList.add("enfocada");
+      capaEstrellas.classList.add("activas");
+      btnSiguiente3.classList.add("enfocado");
+      btnSiguiente3.disabled = false;
+    });
+
+    btnSiguiente3.addEventListener("click", (e) => {
+      if (btnSiguiente3.disabled) return;
+      e.stopPropagation();
+      irAPestana(4);
+    });
+  </script>
+</body>
+</html>
